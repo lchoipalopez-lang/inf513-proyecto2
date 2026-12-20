@@ -158,8 +158,14 @@ button:disabled {
 }
 
 /* ===== Login ===== */
-.login {
+.login-pagina {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login {
+  flex: 1;
   display: grid;
   place-items: center;
   padding: 1rem;

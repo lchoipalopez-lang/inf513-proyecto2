@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import Pie from '../components/Pie'
 
 export default function Login() {
     const { usuario, login } = useAuth()
@@ -47,41 +48,44 @@ export default function Login() {
     }
 
     return (
-        <div className="login">
-            <form className="tarjeta" onSubmit={enviar} noValidate>
-                <h1>🦷 Iniciar sesión</h1>
-                <p className="sub">Sistema de Gestión Clínica Odontológica y Farmacia</p>
+        <div className="login-pagina">
+            <div className="login">
+                <form className="tarjeta" onSubmit={enviar} noValidate>
+                    <h1>🦷 Iniciar sesión</h1>
+                    <p className="sub">Sistema de Gestión Clínica Odontológica y Farmacia</p>
 
-                {mensaje && (
-                    <p className="alerta" role="alert">
-                        {mensaje}
-                    </p>
-                )}
+                    {mensaje && (
+                        <p className="alerta" role="alert">
+                            {mensaje}
+                        </p>
+                    )}
 
-                <label htmlFor="email">Correo electrónico</label>
-                <input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    autoComplete="username"
-                />
-                {errores.email && <small className="error">{errores.email}</small>}
+                    <label htmlFor="email">Correo electrónico</label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        autoComplete="username"
+                    />
+                    {errores.email && <small className="error">{errores.email}</small>}
 
-                <label htmlFor="password">Contraseña</label>
-                <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete="current-password"
-                />
-                {errores.password && <small className="error">{errores.password}</small>}
+                    <label htmlFor="password">Contraseña</label>
+                    <input
+                        id="password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        autoComplete="current-password"
+                    />
+                    {errores.password && <small className="error">{errores.password}</small>}
 
-                <button type="submit" className="primario" disabled={enviando}>
-                    {enviando ? 'Ingresando…' : 'Ingresar'}
-                </button>
-            </form>
+                    <button type="submit" className="primario" disabled={enviando}>
+                        {enviando ? 'Ingresando…' : 'Ingresar'}
+                    </button>
+                </form>
+            </div>
+            <Pie />
         </div>
     )
 }

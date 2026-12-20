@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTema } from '../context/ThemeContext'
+import Pie from './Pie'
 
 const ICONOS = {
     home: '🏠',
@@ -78,9 +79,9 @@ export default function Layout() {
                 </main>
             </div>
 
-            <footer className="pie">
+            <Pie className="pie">
                 Sistema de Gestión Clínica Odontológica y Farmacia · Visitas: próximamente
-            </footer>
+            </Pie>
         </div>
     )
 }

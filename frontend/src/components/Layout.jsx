@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTema } from '../context/ThemeContext'
 import Pie from './Pie'
+import Buscador from './Buscador'
 
 const ICONOS = {
     home: '🏠',
@@ -23,7 +24,7 @@ export default function Layout() {
         <div className="app">
             <header className="cabecera">
                 <strong className="marca">🦷 Clínica Odontológica</strong>
-
+                <Buscador />
                 <div className="controles">
                     <label>
                         Tema

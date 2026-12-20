@@ -284,6 +284,73 @@ button:disabled {
   border-top: 1px solid var(--border);
 }
 
+/* ===== Búsqueda global ===== */
+.buscador {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.resultados {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.resultados button {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  align-items: baseline;
+  text-align: left;
+  border: 0;
+  background: transparent;
+}
+
+.resultados button:hover,
+.resultados button:focus-visible {
+  background: var(--bg);
+}
+
+.resultados .etiqueta {
+  font-size: 0.75rem;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.resultados small {
+  color: var(--muted);
+}
+
+.sin-resultados {
+  padding: 0.5rem 0.75rem;
+  color: var(--muted);
+}
+
 @media (max-width: 720px) {
   .cuerpo {
     flex-direction: column;

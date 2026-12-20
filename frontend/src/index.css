@@ -435,6 +435,85 @@ td.acciones {
   margin: 0.5rem 0;
 }
 
+/* ===== Dashboard ===== */
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.metrica {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metrica strong {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.metrica-alerta strong {
+  color: var(--error);
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0.9rem;
+}
+
+.graficos h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.barras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.barras li {
+  display: grid;
+  grid-template-columns: minmax(70px, 38%) 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.barras .etq {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.barras .pista {
+  height: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barras .relleno {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.barras .relleno.primario {
+  background: var(--primary);
+}
+
+.barras .relleno.error {
+  background: var(--error);
+}
+
 @media (max-width: 720px) {
   .cuerpo {
     flex-direction: column;

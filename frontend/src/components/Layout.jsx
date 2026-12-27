@@ -14,6 +14,8 @@ const ICONOS = {
     'credit-card': '💳',
     'bar-chart': '📊',
     shield: '🛡️',
+    building: '🏥',
+    calendar: '📅',
 }
 
 export default function Layout() {

@@ -12,13 +12,13 @@ class DatabaseSeeder extends Seeder
     {
         $now = now();
 
-        // ---- Roles (provisionales, se ajustan con lo que responda el director)
+        // ---- Roles (provisionales, según el cuestionario al director)
         $roles = [
             'Administrador' => 'Administra el sistema',
-            'Docente'       => 'Supervisa la atención y el consumo de insumos de su área',
-            'Interno'       => 'Aplica tratamientos y despacha insumos',
-            'Becario'       => 'Controla la admisión de pacientes y distribuye insumos',
-            'Paciente'      => 'Consulta su información y sus pagos',
+            'Dirección'     => 'Dirección de la carrera: supervisa la clínica y consulta reportes',
+            'Docente'       => 'Supervisa la atención de su área y el uso de insumos',
+            'Estudiante'    => 'Atiende pacientes bajo supervisión y solicita insumos',
+            'Caja'          => 'Registra los pagos realizados en la Caja de la UAGRM',
         ];
         foreach ($roles as $nombre => $descripcion) {
             DB::table('rol')->updateOrInsert(
@@ -29,20 +29,26 @@ class DatabaseSeeder extends Seeder
 
         // ---- Permisos: [nombre, módulo, descripción]
         $permisos = [
-            ['dashboard.ver',        'dashboard',    'Ver el panel de estadísticas'],
-            ['usuarios.gestionar',   'usuarios',     'Crear, editar y desactivar usuarios'],
-            ['pacientes.ver',        'pacientes',    'Ver pacientes'],
-            ['pacientes.gestionar',  'pacientes',    'Registrar y editar pacientes'],
-            ['consultas.ver',        'consultas',    'Ver consultas y odontogramas'],
-            ['consultas.gestionar',  'consultas',    'Registrar consultas y llenar el odontograma'],
-            ['tratamientos.ver',     'tratamientos', 'Ver planes de tratamiento y recetas'],
-            ['tratamientos.gestionar','tratamientos','Crear planes de tratamiento y recetas'],
-            ['inventario.ver',       'inventario',   'Ver insumos y kardex'],
-            ['inventario.gestionar', 'inventario',   'Registrar movimientos de inventario'],
-            ['pagos.ver',            'pagos',        'Ver pagos'],
-            ['pagos.registrar',      'pagos',        'Registrar pagos'],
-            ['reportes.ver',         'reportes',     'Ver reportes'],
-            ['bitacora.ver',         'bitacora',     'Ver la bitácora de accesos'],
+            ['dashboard.ver',          'dashboard',    'Ver el panel de estadísticas'],
+            ['usuarios.gestionar',     'usuarios',     'Crear, editar y desactivar usuarios'],
+            ['areas.ver',              'areas',        'Ver áreas clínicas y docentes'],
+            ['areas.gestionar',        'areas',        'Administrar áreas clínicas y docentes'],
+            ['horarios.ver',           'horarios',     'Ver horarios de atención'],
+            ['horarios.gestionar',     'horarios',     'Programar horarios de atención'],
+            ['pacientes.ver',          'pacientes',    'Ver pacientes'],
+            ['pacientes.gestionar',    'pacientes',    'Registrar y editar pacientes'],
+            ['consultas.ver',          'consultas',    'Ver consultas e historias clínicas'],
+            ['consultas.gestionar',    'consultas',    'Registrar consultas y llenar el odontograma'],
+            ['tratamientos.ver',       'tratamientos', 'Ver planes de tratamiento y recetas'],
+            ['tratamientos.gestionar', 'tratamientos', 'Crear planes de tratamiento y recetas'],
+            ['inventario.ver',         'inventario',   'Ver insumos y kardex'],
+            ['inventario.gestionar',   'inventario',   'Registrar compras, ajustes y movimientos'],
+            ['inventario.solicitar',   'inventario',   'Solicitar insumos'],
+            ['inventario.aprobar',     'inventario',   'Aprobar solicitudes de insumos'],
+            ['pagos.ver',              'pagos',        'Ver pagos'],
+            ['pagos.registrar',        'pagos',        'Registrar pagos'],
+            ['reportes.ver',           'reportes',     'Ver reportes'],
+            ['bitacora.ver',           'bitacora',     'Ver la bitácora de accesos'],
         ];
         foreach ($permisos as [$nombre, $modulo, $descripcion]) {
             DB::table('permiso')->updateOrInsert(
@@ -57,14 +63,23 @@ class DatabaseSeeder extends Seeder
         // ---- Permisos por rol (provisional)
         $matriz = [
             'Administrador' => array_keys($permisoId->toArray()),
-            'Docente'  => ['dashboard.ver', 'pacientes.ver', 'pacientes.gestionar', 'consultas.ver',
-                           'consultas.gestionar', 'tratamientos.ver', 'tratamientos.gestionar',
-                           'inventario.ver', 'reportes.ver'],
-            'Interno'  => ['dashboard.ver', 'pacientes.ver', 'consultas.ver', 'consultas.gestionar',
-                           'tratamientos.ver', 'inventario.ver', 'inventario.gestionar'],
-            'Becario'  => ['dashboard.ver', 'pacientes.ver', 'pacientes.gestionar',
-                           'inventario.ver', 'inventario.gestionar'],
-            'Paciente' => ['tratamientos.ver', 'pagos.ver'],
+            'Dirección' => [
+                'dashboard.ver', 'areas.ver', 'areas.gestionar', 'horarios.ver', 'horarios.gestionar',
+                'pacientes.ver', 'consultas.ver', 'tratamientos.ver', 'inventario.ver',
+                'pagos.ver', 'reportes.ver', 'bitacora.ver',
+            ],
+            'Docente' => [
+                'dashboard.ver', 'areas.ver', 'horarios.ver', 'pacientes.ver', 'pacientes.gestionar',
+                'consultas.ver', 'consultas.gestionar', 'tratamientos.ver', 'tratamientos.gestionar',
+                'inventario.ver', 'inventario.aprobar', 'reportes.ver',
+            ],
+            'Estudiante' => [
+                'dashboard.ver', 'horarios.ver', 'pacientes.ver', 'consultas.ver', 'consultas.gestionar',
+                'tratamientos.ver', 'inventario.ver', 'inventario.solicitar',
+            ],
+            'Caja' => [
+                'dashboard.ver', 'pacientes.ver', 'pagos.ver', 'pagos.registrar',
+            ],
         ];
         DB::table('rol_permiso')->delete();
         foreach ($matriz as $rol => $lista) {
@@ -78,15 +93,17 @@ class DatabaseSeeder extends Seeder
 
         // ---- Menú: [nombre, ruta, icono, orden, permiso]
         $menus = [
-            ['Panel',         '/dashboard',    'home',      1, 'dashboard.ver'],
-            ['Usuarios',      '/usuarios',     'users',     2, 'usuarios.gestionar'],
-            ['Pacientes',     '/pacientes',    'user',      3, 'pacientes.ver'],
-            ['Consultas',     '/consultas',    'stethoscope', 4, 'consultas.ver'],
-            ['Tratamientos',  '/tratamientos', 'clipboard', 5, 'tratamientos.ver'],
-            ['Inventario',    '/inventario',   'package',   6, 'inventario.ver'],
-            ['Pagos',         '/pagos',        'credit-card', 7, 'pagos.ver'],
-            ['Reportes',      '/reportes',     'bar-chart', 8, 'reportes.ver'],
-            ['Bitácora',      '/bitacora',     'shield',    9, 'bitacora.ver'],
+            ['Panel',            '/dashboard',    'home',        1,  'dashboard.ver'],
+            ['Usuarios',         '/usuarios',     'users',       2,  'usuarios.gestionar'],
+            ['Áreas y docentes', '/areas',        'building',    3,  'areas.ver'],
+            ['Horarios',         '/horarios',     'calendar',    4,  'horarios.ver'],
+            ['Pacientes',        '/pacientes',    'user',        5,  'pacientes.ver'],
+            ['Consultas',        '/consultas',    'stethoscope', 6,  'consultas.ver'],
+            ['Tratamientos',     '/tratamientos', 'clipboard',   7,  'tratamientos.ver'],
+            ['Inventario',       '/inventario',   'package',     8,  'inventario.ver'],
+            ['Pagos',            '/pagos',        'credit-card', 9,  'pagos.ver'],
+            ['Reportes',         '/reportes',     'bar-chart',   10, 'reportes.ver'],
+            ['Bitácora',         '/bitacora',     'shield',      11, 'bitacora.ver'],
         ];
         foreach ($menus as [$nombre, $ruta, $icono, $orden, $permiso]) {
             DB::table('menu')->updateOrInsert(
@@ -99,11 +116,11 @@ class DatabaseSeeder extends Seeder
 
         // ---- Usuarios de prueba (datos ficticios)
         $usuarios = [
-            ['Administrador de Prueba', 'admin@clinica.test',    'Administrador'],
-            ['Docente de Prueba',       'docente@clinica.test',  'Docente'],
-            ['Interno de Prueba',       'interno@clinica.test',  'Interno'],
-            ['Becario de Prueba',       'becario@clinica.test',  'Becario'],
-            ['Paciente de Prueba',      'paciente@clinica.test', 'Paciente'],
+            ['Administrador de Prueba', 'admin@clinica.test',      'Administrador'],
+            ['Dirección de Prueba',     'direccion@clinica.test',  'Dirección'],
+            ['Docente de Prueba',       'docente@clinica.test',    'Docente'],
+            ['Estudiante de Prueba',    'estudiante@clinica.test', 'Estudiante'],
+            ['Caja de Prueba',          'caja@clinica.test',       'Caja'],
         ];
         foreach ($usuarios as [$name, $email, $rol]) {
             DB::table('users')->updateOrInsert(

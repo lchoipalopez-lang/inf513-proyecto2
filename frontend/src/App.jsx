@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Placeholder from './pages/Placeholder'
 import Usuarios from './pages/Usuarios'
+import Areas from './pages/Areas'
 
 function Protegida({ children }) {
   const { usuario, cargando } = useAuth()
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/usuarios" element={<Usuarios />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/areas" element={<Areas />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
     </Routes>

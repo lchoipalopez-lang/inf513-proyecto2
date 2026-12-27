@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Paciente extends Model
+{
+    protected $table = 'paciente';
+
+    protected $fillable = [
+        'tipo', 'nombres', 'apellidos', 'ci', 'fecha_nacimiento', 'sexo',
+        'telefono', 'direccion', 'email', 'activo',
+    ];
+
+    protected function casts(): array
+    {
+        return ['activo' => 'boolean', 'fecha_nacimiento' => 'date'];
+    }
+}

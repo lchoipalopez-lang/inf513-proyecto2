@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Pie from '../components/Pie'
+import ControlesTema from '../components/ControlesTema'
 
 export default function Login() {
     const { usuario, login } = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [verClave, setVerClave] = useState(false)
     const [errores, setErrores] = useState({})
     const [mensaje, setMensaje] = useState('')
     const [enviando, setEnviando] = useState(false)
@@ -49,41 +51,78 @@ export default function Login() {
 
     return (
         <div className="login-pagina">
-            <div className="login">
-                <form className="tarjeta" onSubmit={enviar} noValidate>
-                    <h1>🦷 Iniciar sesión</h1>
-                    <p className="sub">Sistema de Gestión Clínica Odontológica y Farmacia</p>
+            <div className="login-dividido">
+                <aside className="login-marca">
+                    <div className="marca-logo" aria-hidden="true">
+                        🦷
+                    </div>
+                    <p className="marca-titulo">Sistema de Gestión</p>
+                    <p className="marca-subtitulo">Clínica Odontológica y Farmacia</p>
+                    <p className="marca-texto">
+                        Portal para el trabajo de docentes, estudiantes, caja y dirección de la clínica odontológica universitaria.
+                    </p>
+                </aside>
 
-                    {mensaje && (
-                        <p className="alerta" role="alert">
-                            {mensaje}
-                        </p>
-                    )}
+                <main className="login-panel">
+                    <div className="login-controles">
+                        <ControlesTema />
+                    </div>
 
-                    <label htmlFor="email">Correo electrónico</label>
-                    <input
-                        id="email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        autoComplete="username"
-                    />
-                    {errores.email && <small className="error">{errores.email}</small>}
+                    <div className="login-contenido">
+                        <p className="login-etiqueta">ACCESO AL SISTEMA</p>
+                        <h1>Bienvenido</h1>
+                        <p className="sub">Ingrese sus credenciales para continuar.</p>
 
-                    <label htmlFor="password">Contraseña</label>
-                    <input
-                        id="password"
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        autoComplete="current-password"
-                    />
-                    {errores.password && <small className="error">{errores.password}</small>}
+                        <form className="tarjeta login-form" onSubmit={enviar} noValidate>
+                            {mensaje && (
+                                <p className="alerta" role="alert">
+                                    {mensaje}
+                                </p>
+                            )}
 
-                    <button type="submit" className="primario" disabled={enviando}>
-                        {enviando ? 'Ingresando…' : 'Ingresar'}
-                    </button>
-                </form>
+                            <label htmlFor="email">Correo electrónico</label>
+                            <div className="campo-icono">
+                                <span aria-hidden="true">✉️</span>
+                                <input
+                                    id="email"
+                                    type="email"
+                                    placeholder="nombre@correo.com"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    autoComplete="username"
+                                />
+                            </div>
+                            {errores.email && <small className="error">{errores.email}</small>}
+
+                            <label htmlFor="password">Contraseña</label>
+                            <div className="campo-icono">
+                                <span aria-hidden="true">🔒</span>
+                                <input
+                                    id="password"
+                                    type={verClave ? 'text' : 'password'}
+                                    placeholder="Ingrese su contraseña"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    autoComplete="current-password"
+                                />
+                                <button
+                                    type="button"
+                                    className="ver-clave"
+                                    onClick={() => setVerClave(!verClave)}
+                                    aria-label={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                                    aria-pressed={verClave}
+                                >
+                                    {verClave ? 'Ocultar' : 'Ver'}
+                                </button>
+                            </div>
+                            {errores.password && <small className="error">{errores.password}</small>}
+
+                            <button type="submit" className="primario" disabled={enviando}>
+                                {enviando ? 'Ingresando…' : 'Ingresar'}
+                            </button>
+                        </form>
+                    </div>
+                </main>
             </div>
             <Pie />
         </div>

@@ -5,15 +5,14 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BuscadorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VisitaController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Rutas públicas ----------
-// Máximo 10 intentos de login por minuto desde la misma IP
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
-// Contador de visitas (también cuenta en la pantalla de login)
 Route::post('/visitas', [VisitaController::class, 'registrar'])->middleware('throttle:60,1');
 
 // ---------- Rutas protegidas (requieren token) ----------
@@ -52,6 +51,17 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
         Route::post('/docentes', [DocenteController::class, 'store']);
         Route::put('/docentes/{docente}', [DocenteController::class, 'update']);
         Route::patch('/docentes/{docente}/estado', [DocenteController::class, 'cambiarEstado']);
+    });
+
+    // Estudiantes
+    Route::middleware('permiso:estudiantes.ver')->group(function () {
+        Route::get('/estudiantes', [EstudianteController::class, 'index']);
+    });
+
+    Route::middleware('permiso:estudiantes.gestionar')->group(function () {
+        Route::post('/estudiantes', [EstudianteController::class, 'store']);
+        Route::put('/estudiantes/{estudiante}', [EstudianteController::class, 'update']);
+        Route::patch('/estudiantes/{estudiante}/estado', [EstudianteController::class, 'cambiarEstado']);
     });
 
     // Pacientes

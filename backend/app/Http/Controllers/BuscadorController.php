@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Paciente;
 
 class BuscadorController extends Controller
 {
@@ -57,7 +58,23 @@ class BuscadorController extends Controller
 
             $resultados = $resultados->concat($usuarios);
         }
+                if ($permisos->contains('pacientes.ver')) {
+            $pacientes = Paciente::where(function ($w) use ($patron) {
+                    $w->where('nombres', 'ilike', $patron)
+                      ->orWhere('apellidos', 'ilike', $patron)
+                      ->orWhere('ci', 'ilike', $patron);
+                })
+                ->limit(5)
+                ->get(['nombres', 'apellidos', 'ci'])
+                ->map(fn ($p) => [
+                    'tipo'    => 'Paciente',
+                    'titulo'  => $p->apellidos . ', ' . $p->nombres,
+                    'detalle' => 'CI ' . $p->ci,
+                    'ruta'    => '/pacientes',
+                ]);
 
+            $resultados = $resultados->concat($pacientes);
+        }
         return response()->json($resultados->values());
     }
 }

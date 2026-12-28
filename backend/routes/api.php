@@ -1,25 +1,46 @@
 <?php
 
+use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BuscadorController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocenteController;
+use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VisitaController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\AreaController;
-use App\Http\Controllers\DocenteController;
 
+// ---------- Rutas públicas ----------
+// Máximo 10 intentos de login por minuto desde la misma IP
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+// Contador de visitas (también cuenta en la pantalla de login)
 Route::post('/visitas', [VisitaController::class, 'registrar'])->middleware('throttle:60,1');
 
+// ---------- Rutas protegidas (requieren token) ----------
 Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
+
+    // Sesión y menú
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::get('/menu', [AuthController::class, 'menu']);
+
+    // Búsqueda global
     Route::get('/buscar', [BuscadorController::class, 'buscar'])->middleware('throttle:60,1');
+
+    // Panel de estadísticas
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('permiso:dashboard.ver');
 
-        Route::middleware('permiso:areas.ver')->group(function () {
+    // Usuarios y roles
+    Route::middleware('permiso:usuarios.gestionar')->group(function () {
+        Route::get('/roles', [UsuarioController::class, 'roles']);
+        Route::get('/usuarios', [UsuarioController::class, 'index']);
+        Route::post('/usuarios', [UsuarioController::class, 'store']);
+        Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update']);
+        Route::patch('/usuarios/{usuario}/estado', [UsuarioController::class, 'cambiarEstado']);
+    });
+
+    // Áreas y docentes
+    Route::middleware('permiso:areas.ver')->group(function () {
         Route::get('/areas', [AreaController::class, 'index']);
         Route::get('/docentes', [DocenteController::class, 'index']);
     });
@@ -33,13 +54,14 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
         Route::patch('/docentes/{docente}/estado', [DocenteController::class, 'cambiarEstado']);
     });
 
+    // Pacientes
+    Route::middleware('permiso:pacientes.ver')->group(function () {
+        Route::get('/pacientes', [PacienteController::class, 'index']);
+    });
 
-    // Gestión de usuarios: solo roles con el permiso usuarios.gestionar
-    Route::middleware('permiso:usuarios.gestionar')->group(function () {
-        Route::get('/roles', [UsuarioController::class, 'roles']);
-        Route::get('/usuarios', [UsuarioController::class, 'index']);
-        Route::post('/usuarios', [UsuarioController::class, 'store']);
-        Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update']);
-        Route::patch('/usuarios/{usuario}/estado', [UsuarioController::class, 'cambiarEstado']);
+    Route::middleware('permiso:pacientes.gestionar')->group(function () {
+        Route::post('/pacientes', [PacienteController::class, 'store']);
+        Route::put('/pacientes/{paciente}', [PacienteController::class, 'update']);
+        Route::patch('/pacientes/{paciente}/estado', [PacienteController::class, 'cambiarEstado']);
     });
 });

@@ -17,4 +17,8 @@ class Paciente extends Model
     {
         return ['activo' => 'boolean', 'fecha_nacimiento' => 'date'];
     }
+    public function citas()
+    {
+        return $this->hasMany(Cita::class, 'paciente_id');
+    }
 }

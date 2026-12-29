@@ -58,12 +58,16 @@ class BuscadorController extends Controller
 
             $resultados = $resultados->concat($usuarios);
         }
-                if ($permisos->contains('pacientes.ver')) {
+                        if ($permisos->contains('pacientes.ver')) {
             $pacientes = Paciente::where(function ($w) use ($patron) {
                     $w->where('nombres', 'ilike', $patron)
                       ->orWhere('apellidos', 'ilike', $patron)
                       ->orWhere('ci', 'ilike', $patron);
                 })
+                ->when(
+                    $user->rol?->nombre === 'Estudiante',
+                    fn ($q) => $q->whereHas('citas.estudiante', fn ($e) => $e->where('user_id', $user->id))
+                )
                 ->limit(5)
                 ->get(['nombres', 'apellidos', 'ci'])
                 ->map(fn ($p) => [
@@ -75,6 +79,5 @@ class BuscadorController extends Controller
 
             $resultados = $resultados->concat($pacientes);
         }
-        return response()->json($resultados->values());
     }
 }

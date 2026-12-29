@@ -3,6 +3,7 @@
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BuscadorController;
+use App\Http\Controllers\CitaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\EstudianteController;
@@ -87,5 +88,17 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
         Route::post('/pacientes', [PacienteController::class, 'store']);
         Route::put('/pacientes/{paciente}', [PacienteController::class, 'update']);
         Route::patch('/pacientes/{paciente}/estado', [PacienteController::class, 'cambiarEstado']);
+    });
+
+    // Citas
+    Route::middleware('permiso:citas.ver')->group(function () {
+        Route::get('/citas', [CitaController::class, 'index']);
+    });
+
+    Route::middleware('permiso:citas.gestionar')->group(function () {
+        Route::get('/citas/opciones', [CitaController::class, 'opciones']);
+        Route::post('/citas', [CitaController::class, 'store']);
+        Route::put('/citas/{cita}', [CitaController::class, 'update']);
+        Route::patch('/citas/{cita}/estado', [CitaController::class, 'cambiarEstado']);
     });
 });

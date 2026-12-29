@@ -17,6 +17,7 @@ const ICONOS = {
     building: '🏥',
     calendar: '📅',
     graduation: '🎓',
+    appointment: '🗓️',
 }
 
 export default function Layout() {

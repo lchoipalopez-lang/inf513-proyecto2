@@ -8,6 +8,7 @@ import Areas from './pages/Areas'
 import Estudiantes from './pages/Estudiantes'
 import Horarios from './pages/Horarios'
 import Pacientes from './pages/Pacientes'
+import Citas from './pages/Citas'
 import Placeholder from './pages/Placeholder'
 
 function Protegida({ children }) {
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/estudiantes" element={<Estudiantes />} />
         <Route path="/horarios" element={<Horarios />} />
         <Route path="/pacientes" element={<Pacientes />} />
+        <Route path="/citas" element={<Citas />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
     </Routes>

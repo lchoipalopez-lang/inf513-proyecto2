@@ -12,6 +12,11 @@ class PacienteController extends Controller
     public function index(Request $request): JsonResponse
     {
         $consulta = Paciente::orderBy('apellidos')->orderBy('nombres');
+        // El estudiante solo ve los pacientes con los que tiene citas
+        $user = $request->user();
+        if ($user->rol?->nombre === 'Estudiante') {
+            $consulta->whereHas('citas.estudiante', fn ($q) => $q->where('user_id', $user->id));
+        }
 
         if (in_array($request->query('tipo'), ['externo', 'universitario'], true)) {
             $consulta->where('tipo', $request->query('tipo'));

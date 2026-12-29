@@ -6,6 +6,7 @@ use App\Http\Controllers\BuscadorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\EstudianteController;
+use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VisitaController;
@@ -62,6 +63,19 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
         Route::post('/estudiantes', [EstudianteController::class, 'store']);
         Route::put('/estudiantes/{estudiante}', [EstudianteController::class, 'update']);
         Route::patch('/estudiantes/{estudiante}/estado', [EstudianteController::class, 'cambiarEstado']);
+    });
+
+    // Horarios
+    Route::middleware('permiso:horarios.ver')->group(function () {
+        Route::get('/horarios', [HorarioController::class, 'index']);
+    });
+
+    Route::middleware('permiso:horarios.gestionar')->group(function () {
+        Route::get('/horarios/opciones', [HorarioController::class, 'opciones']);
+        Route::post('/horarios', [HorarioController::class, 'store']);
+        Route::put('/horarios/{horario}', [HorarioController::class, 'update']);
+        Route::patch('/horarios/{horario}/estado', [HorarioController::class, 'cambiarEstado']);
+        Route::put('/horarios/{horario}/estudiantes', [HorarioController::class, 'asignarEstudiantes']);
     });
 
     // Pacientes

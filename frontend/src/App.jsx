@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard'
 import Usuarios from './pages/Usuarios'
 import Areas from './pages/Areas'
 import Estudiantes from './pages/Estudiantes'
+import Horarios from './pages/Horarios'
 import Pacientes from './pages/Pacientes'
 import Placeholder from './pages/Placeholder'
 
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/usuarios" element={<Usuarios />} />
         <Route path="/areas" element={<Areas />} />
         <Route path="/estudiantes" element={<Estudiantes />} />
+        <Route path="/horarios" element={<Horarios />} />
         <Route path="/pacientes" element={<Pacientes />} />
         <Route path="*" element={<Placeholder />} />
       </Route>

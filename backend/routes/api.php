@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BitacoraController;
 use App\Http\Controllers\BuscadorController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\DashboardController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\DocenteController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\PacienteController;
+use App\Http\Controllers\PagoController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VisitaController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +32,9 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
 
     // Panel de estadísticas
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('permiso:dashboard.ver');
+
+    // Bitácora de accesos
+    Route::get('/bitacora', [BitacoraController::class, 'index'])->middleware('permiso:bitacora.ver');
 
     // Usuarios y roles
     Route::middleware('permiso:usuarios.gestionar')->group(function () {
@@ -100,5 +105,16 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
         Route::post('/citas', [CitaController::class, 'store']);
         Route::put('/citas/{cita}', [CitaController::class, 'update']);
         Route::patch('/citas/{cita}/estado', [CitaController::class, 'cambiarEstado']);
+    });
+
+    // Pagos registrados en Caja
+    Route::middleware('permiso:pagos.ver')->group(function () {
+        Route::get('/pagos', [PagoController::class, 'index']);
+    });
+
+    Route::middleware('permiso:pagos.registrar')->group(function () {
+        Route::get('/pagos/opciones', [PagoController::class, 'opciones']);
+        Route::post('/pagos', [PagoController::class, 'store']);
+        Route::patch('/pagos/{pago}/anular', [PagoController::class, 'anular']);
     });
 });

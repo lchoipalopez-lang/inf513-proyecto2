@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cuota extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'cuota';
 
     protected $fillable = ['plan_pago_id', 'numero', 'fecha_vencimiento', 'monto', 'estado', 'pagada_en'];

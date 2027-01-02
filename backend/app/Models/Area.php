@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Area extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'area';
 
     protected $fillable = ['nombre', 'descripcion', 'activo'];

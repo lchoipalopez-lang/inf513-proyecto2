@@ -53,6 +53,7 @@ class DatabaseSeeder extends Seeder
             ['pagos.registrar',        'pagos',        'Registrar pagos'],
             ['reportes.ver',           'reportes',     'Ver reportes'],
             ['bitacora.ver',           'bitacora',     'Ver la bitácora de accesos'],
+            ['auditoria.ver',          'auditoria',    'Ver la auditoría de acciones'],
         ];
         foreach ($permisos as [$nombre, $modulo, $descripcion]) {
             DB::table('permiso')->updateOrInsert(
@@ -71,6 +72,7 @@ class DatabaseSeeder extends Seeder
                 'dashboard.ver', 'areas.ver', 'areas.gestionar', 'estudiantes.ver', 'estudiantes.gestionar',
                 'horarios.ver', 'horarios.gestionar', 'pacientes.ver', 'citas.ver', 'consultas.ver',
                 'tratamientos.ver', 'inventario.ver', 'pagos.ver', 'reportes.ver', 'bitacora.ver',
+                'auditoria.ver',
             ],
             'Docente' => [
                 'dashboard.ver', 'areas.ver', 'estudiantes.ver', 'horarios.ver',
@@ -111,6 +113,7 @@ class DatabaseSeeder extends Seeder
             ['Pagos',            '/pagos',        'credit-card', 11, 'pagos.ver'],
             ['Reportes',         '/reportes',     'bar-chart',   12, 'reportes.ver'],
             ['Bitácora',         '/bitacora',     'shield',      13, 'bitacora.ver'],
+            ['Auditoría',        '/auditoria',    'history',     14, 'auditoria.ver'],
         ];
         foreach ($menus as [$nombre, $ruta, $icono, $orden, $permiso]) {
             DB::table('menu')->updateOrInsert(

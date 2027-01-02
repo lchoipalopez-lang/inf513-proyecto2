@@ -10,6 +10,7 @@ use App\Models\Horario;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Services\Auditoria;
 
 class HorarioController extends Controller
 {
@@ -114,7 +115,9 @@ class HorarioController extends Controller
             }
         }
 
+        $antes = $horario->estudiantes()->pluck('estudiante.id')->all();
         $horario->estudiantes()->sync($datos['estudiante_ids']);
+        Auditoria::registrar('asignar_estudiantes', $horario, ['estudiante_ids' => $antes], ['estudiante_ids' => array_map('intval', $datos['estudiante_ids'])]);
 
         return response()->json($this->formato($horario->load(['area', 'docente', 'estudiantes'])));
     }

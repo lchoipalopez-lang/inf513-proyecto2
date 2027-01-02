@@ -11,6 +11,7 @@ import Pacientes from './pages/Pacientes'
 import Citas from './pages/Citas'
 import PagosPagina from './pages/PagosPagina'
 import Bitacora from './pages/Bitacora'
+import Auditoria from './pages/Auditoria'
 import Placeholder from './pages/Placeholder'
 
 function Protegida({ children }) {
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/citas" element={<Citas />} />
         <Route path="/pagos" element={<PagosPagina />} />
         <Route path="/bitacora" element={<Bitacora />} />
+        <Route path="/auditoria" element={<Auditoria />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
     </Routes>

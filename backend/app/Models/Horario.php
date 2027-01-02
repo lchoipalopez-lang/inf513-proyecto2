@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Horario extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'horario';
 
     protected $fillable = ['gestion', 'area_id', 'docente_id', 'dia_semana', 'hora_inicio', 'hora_fin', 'activo'];

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AreaController;
+use App\Http\Controllers\AuditoriaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BitacoraController;
 use App\Http\Controllers\BuscadorController;
@@ -34,8 +35,9 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
     // Panel de estadísticas
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('permiso:dashboard.ver');
 
-    // Bitácora de accesos
+    // Bitácora de accesos y auditoría de acciones
     Route::get('/bitacora', [BitacoraController::class, 'index'])->middleware('permiso:bitacora.ver');
+    Route::get('/auditoria', [AuditoriaController::class, 'index'])->middleware('permiso:auditoria.ver');
 
     // Usuarios y roles
     Route::middleware('permiso:usuarios.gestionar')->group(function () {

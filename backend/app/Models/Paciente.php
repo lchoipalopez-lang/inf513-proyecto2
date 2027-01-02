@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Paciente extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'paciente';
 
     protected $fillable = [

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cita extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'cita';
 
     protected $fillable = ['paciente_id', 'horario_id', 'estudiante_id', 'fecha', 'hora', 'estado', 'motivo', 'creado_por'];

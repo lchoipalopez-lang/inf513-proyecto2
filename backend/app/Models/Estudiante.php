@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Estudiante extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'estudiante';
 
     protected $fillable = ['user_id', 'registro', 'nombres', 'apellidos', 'ci', 'telefono', 'condicion', 'activo'];

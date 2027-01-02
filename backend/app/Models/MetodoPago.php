@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class MetodoPago extends Model
 {
+    use \App\Models\Concerns\Auditable;
     protected $table = 'metodo_pago';
 
     protected $fillable = ['paciente_id', 'tipo', 'alias', 'marca', 'ultimos4', 'vence_mes', 'vence_anio', 'activo'];

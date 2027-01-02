@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import api from '../api'
 
 const VACIO = { id: null, name: '', email: '', rol_id: '', password: '' }
+const CON_MODULO_PROPIO = ['Docente', 'Estudiante']
 
 export default function Usuarios() {
     const [filas, setFilas] = useState([])
@@ -99,6 +100,10 @@ export default function Usuarios() {
     return (
         <section>
             <h1>Usuarios</h1>
+            <p className="sub">
+                Aquí se crean las cuentas de Administrador, Dirección y Caja. Los docentes y los estudiantes se registran en sus
+                propios módulos, junto con su cuenta de acceso.
+            </p>
 
             {aviso.texto && (
                 <p className={aviso.tipo === 'ok' ? 'aviso-ok' : 'alerta'} role="alert">
@@ -199,19 +204,25 @@ export default function Usuarios() {
                                     <td>{u.rol ?? '—'}</td>
                                     <td>{u.activo ? 'Activo' : 'Inactivo'}</td>
                                     <td className="acciones">
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setForm({ id: u.id, name: u.name, email: u.email, rol_id: String(u.rol_id ?? ''), password: '' })
-                                                setErrores({})
-                                                setAviso({ tipo: '', texto: '' })
-                                            }}
-                                        >
-                                            Editar
-                                        </button>
-                                        <button type="button" onClick={() => cambiarEstado(u)}>
-                                            {u.activo ? 'Desactivar' : 'Activar'}
-                                        </button>
+                                        {CON_MODULO_PROPIO.includes(u.rol) ? (
+                                            <small className="sub">Se administra en {u.rol === 'Docente' ? 'Áreas y docentes' : 'Estudiantes'}</small>
+                                        ) : (
+                                            <>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setForm({ id: u.id, name: u.name, email: u.email, rol_id: String(u.rol_id ?? ''), password: '' })
+                                                        setErrores({})
+                                                        setAviso({ tipo: '', texto: '' })
+                                                    }}
+                                                >
+                                                    Editar
+                                                </button>
+                                                <button type="button" onClick={() => cambiarEstado(u)}>
+                                                    {u.activo ? 'Desactivar' : 'Activar'}
+                                                </button>
+                                            </>
+                                        )}
                                     </td>
                                 </tr>
                             ))}

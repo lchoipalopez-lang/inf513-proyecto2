@@ -170,7 +170,10 @@ function SeccionAreas({ puede }) {
 }
 
 /* =========================== DOCENTES =========================== */
-const DOC_VACIO = { id: null, nombres: '', apellidos: '', ci: '', telefono: '', area_id: '' }
+const DOC_VACIO = {
+    id: null, nombres: '', apellidos: '', ci: '', telefono: '', area_id: '',
+    email: '', password: '', tiene_cuenta: false,
+}
 
 function SeccionDocentes({ puede }) {
     const [filas, setFilas] = useState([])
@@ -208,12 +211,22 @@ function SeccionDocentes({ puede }) {
 
     const validar = () => {
         const e = {}
+        const correo = form.email.trim()
         if (!form.nombres.trim()) e.nombres = 'Ingrese los nombres.'
         if (!form.apellidos.trim()) e.apellidos = 'Ingrese los apellidos.'
         if (!form.ci.trim()) e.ci = 'Ingrese el carnet de identidad.'
         else if (!/^[0-9A-Za-z-]+$/.test(form.ci.trim())) e.ci = 'El carnet solo puede tener letras, números y guiones.'
         if (form.telefono && !/^[0-9+\s-]{6,20}$/.test(form.telefono)) e.telefono = 'Ingrese un teléfono válido (solo números, espacios, + o guiones).'
         if (!form.area_id) e.area_id = 'Seleccione un área.'
+
+        if ((!form.id || form.tiene_cuenta) && !correo) e.email = 'Ingrese el correo electrónico de acceso.'
+        else if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) e.email = 'Ingrese un correo electrónico válido.'
+
+        const necesitaClave = !form.id || (!form.tiene_cuenta && correo)
+        if (necesitaClave && !form.password) e.password = 'Ingrese una contraseña inicial.'
+        else if (form.password && form.password.length < 8) e.password = 'La contraseña debe tener al menos 8 caracteres.'
+        else if (form.password && !(/[A-Za-z]/.test(form.password) && /\d/.test(form.password)))
+            e.password = 'La contraseña debe incluir letras y números.'
         return e
     }
 
@@ -229,12 +242,18 @@ function SeccionDocentes({ puede }) {
             ci: form.ci.trim(),
             telefono: form.telefono.trim() || null,
             area_id: Number(form.area_id),
+            email: form.email.trim() || null,
         }
+        if (form.password) datos.password = form.password
+
         setGuardando(true)
         try {
             if (form.id) await api.put(`/docentes/${form.id}`, datos)
             else await api.post('/docentes', datos)
-            setAviso({ tipo: 'ok', texto: form.id ? 'Docente actualizado correctamente.' : 'Docente registrado correctamente.' })
+            setAviso({
+                tipo: 'ok',
+                texto: form.id ? 'Docente actualizado correctamente.' : 'Docente registrado correctamente. Ya puede ingresar con su correo y contraseña.',
+            })
             setForm(null)
             cargar()
         } catch (err) {
@@ -249,7 +268,8 @@ function SeccionDocentes({ puede }) {
     }
 
     const cambiarEstado = async (d) => {
-        if (!window.confirm(`¿Desea ${d.activo ? 'desactivar' : 'activar'} a ${d.nombres} ${d.apellidos}?`)) return
+        const aviso = d.activo && d.tiene_cuenta ? ' Ya no podrá ingresar al sistema.' : ''
+        if (!window.confirm(`¿Desea ${d.activo ? 'desactivar' : 'activar'} a ${d.nombres} ${d.apellidos}?${aviso}`)) return
         try {
             await api.patch(`/docentes/${d.id}/estado`)
             setAviso({ tipo: 'ok', texto: `Docente ${d.activo ? 'desactivado' : 'activado'} correctamente.` })
@@ -260,6 +280,7 @@ function SeccionDocentes({ puede }) {
     }
 
     const campo = (clave) => (e) => setForm({ ...form, [clave]: e.target.value })
+    const columnas = puede ? 7 : 6
 
     return (
         <section>
@@ -324,6 +345,22 @@ function SeccionDocentes({ puede }) {
                     </select>
                     {errores.area_id && <small className="error">{errores.area_id}</small>}
 
+                    {form.id && !form.tiene_cuenta && (
+                        <p className="sub">
+                            Este docente aún no tiene acceso al sistema. Para crearle una cuenta, complete el correo y una contraseña inicial.
+                        </p>
+                    )}
+
+                    <label htmlFor="d-email">Correo electrónico de acceso{form.id && !form.tiene_cuenta ? ' (opcional)' : ''}</label>
+                    <input id="d-email" type="email" value={form.email} maxLength={150} onChange={campo('email')} />
+                    {errores.email && <small className="error">{errores.email}</small>}
+
+                    <label htmlFor="d-pass">
+                        {form.id && form.tiene_cuenta ? 'Nueva contraseña (opcional)' : 'Contraseña inicial'}
+                    </label>
+                    <input id="d-pass" type="password" value={form.password} onChange={campo('password')} autoComplete="new-password" />
+                    {errores.password && <small className="error">{errores.password}</small>}
+
                     <div className="barra-acciones">
                         <button type="submit" className="primario" disabled={guardando}>
                             {guardando ? 'Guardando…' : 'Guardar'}
@@ -343,6 +380,7 @@ function SeccionDocentes({ puede }) {
                             <th>Carnet</th>
                             <th>Teléfono</th>
                             <th>Área</th>
+                            <th>Acceso</th>
                             <th>Estado</th>
                             {puede && <th>Acciones</th>}
                         </tr>
@@ -350,12 +388,12 @@ function SeccionDocentes({ puede }) {
                     <tbody>
                         {cargando && (
                             <tr>
-                                <td colSpan={puede ? 6 : 5}>Cargando…</td>
+                                <td colSpan={columnas}>Cargando…</td>
                             </tr>
                         )}
                         {!cargando && filas.length === 0 && (
                             <tr>
-                                <td colSpan={puede ? 6 : 5}>No se encontraron docentes.</td>
+                                <td colSpan={columnas}>No se encontraron docentes.</td>
                             </tr>
                         )}
                         {!cargando &&
@@ -367,6 +405,7 @@ function SeccionDocentes({ puede }) {
                                     <td>{d.ci}</td>
                                     <td>{d.telefono ?? '—'}</td>
                                     <td>{d.area}</td>
+                                    <td>{d.tiene_cuenta ? d.email : 'Sin cuenta'}</td>
                                     <td>{d.activo ? 'Activo' : 'Inactivo'}</td>
                                     {puede && (
                                         <td className="acciones">
@@ -380,6 +419,9 @@ function SeccionDocentes({ puede }) {
                                                         ci: d.ci,
                                                         telefono: d.telefono ?? '',
                                                         area_id: String(d.area_id),
+                                                        email: d.email ?? '',
+                                                        password: '',
+                                                        tiene_cuenta: d.tiene_cuenta,
                                                     })
                                                     setErrores({})
                                                     setAviso({ tipo: '', texto: '' })

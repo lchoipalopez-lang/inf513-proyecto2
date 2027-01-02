@@ -11,6 +11,7 @@ use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\HorarioController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\PagoController;
+use App\Http\Controllers\PagoElectronicoController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VisitaController;
 use Illuminate\Support\Facades\Route;
@@ -107,14 +108,26 @@ Route::middleware(['auth:sanctum', 'registrar.acceso'])->group(function () {
         Route::patch('/citas/{cita}/estado', [CitaController::class, 'cambiarEstado']);
     });
 
-    // Pagos registrados en Caja
+    // Pagos: consulta
     Route::middleware('permiso:pagos.ver')->group(function () {
         Route::get('/pagos', [PagoController::class, 'index']);
+        Route::get('/pagos/opciones', [PagoController::class, 'opciones']);
+        Route::get('/metodos-pago', [PagoElectronicoController::class, 'metodos']);
+        Route::get('/transacciones', [PagoElectronicoController::class, 'transacciones']);
+        Route::get('/planes-pago', [PagoElectronicoController::class, 'planes']);
     });
 
+    // Pagos: registro (Caja real y pagos electrónicos simulados)
     Route::middleware('permiso:pagos.registrar')->group(function () {
-        Route::get('/pagos/opciones', [PagoController::class, 'opciones']);
         Route::post('/pagos', [PagoController::class, 'store']);
         Route::patch('/pagos/{pago}/anular', [PagoController::class, 'anular']);
+
+        Route::post('/metodos-pago', [PagoElectronicoController::class, 'crearMetodo']);
+        Route::patch('/metodos-pago/{metodo}/estado', [PagoElectronicoController::class, 'estadoMetodo']);
+        Route::post('/pagos-simulados', [PagoElectronicoController::class, 'pagar']);
+        Route::patch('/transacciones/{transaccion}/resolver', [PagoElectronicoController::class, 'resolver']);
+        Route::post('/planes-pago', [PagoElectronicoController::class, 'crearPlan']);
+        Route::patch('/planes-pago/{plan}/cancelar', [PagoElectronicoController::class, 'cancelarPlan']);
+        Route::post('/cuotas/{cuota}/pagar', [PagoElectronicoController::class, 'pagarCuota']);
     });
 });

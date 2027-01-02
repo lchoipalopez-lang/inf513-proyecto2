@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Pie from '../components/Pie'
 import ControlesTema from '../components/ControlesTema'
+import LogoClinica from '../components/LogoClinica'
 
 export default function Login() {
     const { usuario, login } = useAuth()
@@ -51,27 +52,55 @@ export default function Login() {
 
     return (
         <div className="login-pagina">
+            <header className="login-superior">
+                <div className="superior-titulo-bloque">
+                    <span className="superior-insignia">UAGRM FICH CAMIRI</span>
+                    <div className="superior-titulos">
+                        <span className="superior-principal">Sistema de Gestión</span>
+                        <span className="superior-separador" aria-hidden="true">·</span>
+                        <span className="superior-sub">Clínica Odontológica y Farmacia</span>
+                    </div>
+                </div>
+                <div className="login-controles">
+                    <ControlesTema />
+                </div>
+            </header>
+
             <div className="login-dividido">
                 <aside className="login-marca">
-                    <div className="marca-logo" aria-hidden="true">
-                        🦷
+                    <div className="marca-encabezado">
+                        <p className="marca-institucion">UAGRM · FICH · CAMIRI</p>
+                        <h2 className="marca-titulo">
+                            Salud Dental <span className="marca-titulo-cursiva">&amp;</span> Farmacia
+                        </h2>
+                        <div className="marca-linea" aria-hidden="true" />
                     </div>
-                    <p className="marca-titulo">Sistema de Gestión</p>
-                    <p className="marca-subtitulo">Clínica Odontológica y Farmacia</p>
-                    <p className="marca-texto">
-                        Portal para el trabajo de docentes, estudiantes, caja y dirección de la clínica odontológica universitaria.
-                    </p>
+
+                    <div className="marca-vitrina">
+                        <div className="marca-logo">
+                            <LogoClinica tamanio={116} />
+                        </div>
+                        <div className="marca-vitrina-texto">
+                            <p className="marca-subtitulo">Portal Clínico Universitario</p>
+                            <p className="marca-texto">
+                                Atención odontológica integral, farmacia, agendas, cobros y seguimiento académico de la UAGRM FICH CAMIRI.
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul className="marca-roles" aria-label="Áreas habilitadas">
+                        <li>Docentes</li>
+                        <li>Estudiantes</li>
+                        <li>Caja</li>
+                        <li>Dirección</li>
+                    </ul>
                 </aside>
 
                 <main className="login-panel">
-                    <div className="login-controles">
-                        <ControlesTema />
-                    </div>
-
                     <div className="login-contenido">
                         <p className="login-etiqueta">ACCESO AL SISTEMA</p>
-                        <h1>Bienvenido</h1>
-                        <p className="sub">Ingrese sus credenciales para continuar.</p>
+                        <h1 className="login-bienvenido">Bienvenido</h1>
+                        <p className="sub">Ingrese sus credenciales institucionales para continuar.</p>
 
                         <form className="tarjeta login-form" onSubmit={enviar} noValidate>
                             {mensaje && (

@@ -1,5 +1,7 @@
-export default function Barras({ datos, color = 'primario', vacio = 'Sin datos todavía.' }) {
-    if (!datos.length) return <p className="sub">{vacio}</p>
+export default function Barras({ datos, color = 'primario', vacio = 'Sin datos todavía.', formato }) {
+    if (!datos.length || datos.every((d) => d.valor === 0 && !formato)) {
+        return <p className="sub">{vacio}</p>
+    }
     const max = Math.max(1, ...datos.map((d) => d.valor))
 
     return (
@@ -10,7 +12,7 @@ export default function Barras({ datos, color = 'primario', vacio = 'Sin datos t
                     <span className="pista" aria-hidden="true">
                         <span className={`relleno ${color}`} style={{ width: `${(d.valor / max) * 100}%` }} />
                     </span>
-                    <strong>{d.valor}</strong>
+                    <strong>{formato ? formato(d.valor) : d.valor}</strong>
                 </li>
             ))}
         </ul>

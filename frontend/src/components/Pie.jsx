@@ -20,7 +20,7 @@ export default function Pie() {
 
     return (
         <footer className="pie">
-            Sistema de Gestión Clínica Odontológica y Farmacia ·{' '}
+            Sistema de Gestión Clínica Odontológica y Farmacia · UAGRM FICH CAMIRI ·{' '}
             Visitas a esta página: <strong>{total ?? '—'}</strong>
         </footer>
     )

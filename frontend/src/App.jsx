@@ -9,7 +9,7 @@ import Estudiantes from './pages/Estudiantes'
 import Horarios from './pages/Horarios'
 import Pacientes from './pages/Pacientes'
 import Citas from './pages/Citas'
-import Pagos from './pages/Pagos'
+import PagosPagina from './pages/PagosPagina'
 import Bitacora from './pages/Bitacora'
 import Placeholder from './pages/Placeholder'
 
@@ -45,7 +45,7 @@ export default function App() {
         <Route path="/horarios" element={<Horarios />} />
         <Route path="/pacientes" element={<Pacientes />} />
         <Route path="/citas" element={<Citas />} />
-        <Route path="/pagos" element={<Pagos />} />
+        <Route path="/pagos" element={<PagosPagina />} />
         <Route path="/bitacora" element={<Bitacora />} />
         <Route path="*" element={<Placeholder />} />
       </Route>

@@ -10,7 +10,9 @@
   --border: #d5e3e6;
   --error: #b3261e;
   --radio: 8px;
-  --fuente: system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente-titulo: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --fuente-acento: 'Playfair Display', Georgia, serif;
 }
 
 [data-tema='adultos'][data-modo='noche'] {
@@ -23,7 +25,9 @@
   --border: #2b3f45;
   --error: #ff8a80;
   --radio: 8px;
-  --fuente: system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente-titulo: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --fuente-acento: 'Playfair Display', Georgia, serif;
 }
 
 [data-tema='jovenes'][data-modo='dia'] {
@@ -36,7 +40,9 @@
   --border: #ddd3fb;
   --error: #b3261e;
   --radio: 14px;
-  --fuente: system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente-titulo: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --fuente-acento: 'Playfair Display', Georgia, serif;
 }
 
 [data-tema='jovenes'][data-modo='noche'] {
@@ -49,7 +55,9 @@
   --border: #352c5c;
   --error: #ff8a80;
   --radio: 14px;
-  --fuente: system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Arial, sans-serif;
+  --fuente-titulo: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --fuente-acento: 'Playfair Display', Georgia, serif;
 }
 
 [data-tema='ninos'][data-modo='dia'] {
@@ -63,6 +71,8 @@
   --error: #b3261e;
   --radio: 20px;
   --fuente: 'Trebuchet MS', 'Comic Sans MS', sans-serif;
+  --fuente-titulo: 'Outfit', 'Trebuchet MS', sans-serif;
+  --fuente-acento: 'Playfair Display', Georgia, serif;
 }
 
 [data-tema='ninos'][data-modo='noche'] {
@@ -76,6 +86,8 @@
   --error: #ff8a80;
   --radio: 20px;
   --fuente: 'Trebuchet MS', 'Comic Sans MS', sans-serif;
+  --fuente-titulo: 'Outfit', 'Trebuchet MS', sans-serif;
+  --fuente-acento: 'Playfair Display', Georgia, serif;
 }
 
 /* Alto contraste (accesibilidad) */
@@ -105,6 +117,13 @@ body {
 
 h1 {
   margin-top: 0;
+  font-family: var(--fuente-titulo);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-family: var(--fuente-titulo);
+  letter-spacing: -0.015em;
 }
 
 .sub {
@@ -214,7 +233,38 @@ button:disabled {
 }
 
 .marca {
-  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.05rem;
+}
+
+.marca-icono {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.marca-textos {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marca-textos strong {
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.marca-textos small {
+  font-family: var(--fuente-titulo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
 }
 
 .controles {
@@ -515,10 +565,67 @@ td.acciones {
 }
 
 /* ===== Login dividido ===== */
+.login-superior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 1.75rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.superior-titulo-bloque {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.superior-insignia {
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-family: var(--fuente-titulo);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.superior-titulos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.superior-principal {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.superior-separador {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.superior-sub {
+  font-family: var(--fuente-acento);
+  font-style: italic;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
 .login-dividido {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   min-height: 0;
 }
 
@@ -527,9 +634,9 @@ td.acciones {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 3rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem 3rem;
   background: var(--primary);
   color: var(--primary-text);
 }
@@ -537,47 +644,149 @@ td.acciones {
 .login-marca::before {
   content: '';
   position: absolute;
-  right: -120px;
-  top: -120px;
-  width: 360px;
-  height: 360px;
+  right: -110px;
+  top: -110px;
+  width: 340px;
+  height: 340px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
 }
 
-.marca-logo {
-  width: 88px;
-  height: 88px;
-  display: grid;
-  place-items: center;
-  font-size: 3rem;
-  background: var(--surface);
-  border-radius: var(--radio);
-  margin-bottom: 1rem;
+.login-marca::after {
+  content: '';
+  position: absolute;
+  left: -90px;
+  bottom: -110px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(20, 4, 65, 0.16);
+  pointer-events: none;
+}
+
+.marca-encabezado {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.marca-institucion {
+  margin: 0;
+  align-self: flex-start;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 
 .marca-titulo {
-  margin: 0;
-  font-size: 2.2rem;
+  margin: 0.15rem 0 0;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.marca-titulo-cursiva {
+  font-family: var(--fuente-acento);
+  font-style: italic;
   font-weight: 700;
-  line-height: 1.15;
+}
+
+.marca-linea {
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.marca-vitrina {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1.35rem;
+  border-radius: calc(var(--radio) + 4px);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.marca-logo {
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #140441;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(10, 6, 30, 0.35);
+}
+
+.marca-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.marca-vitrina-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
 .marca-subtitulo {
   margin: 0;
-  font-size: 1.6rem;
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .marca-texto {
-  margin: 0.5rem 0 0;
-  max-width: 420px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.marca-roles {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.marca-roles li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-family: var(--fuente-titulo);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .login-panel {
   display: flex;
   flex-direction: column;
-  padding: 1rem 1.5rem;
+  justify-content: center;
+  padding: 2rem 1.75rem;
 }
 
 .login-controles {
@@ -612,22 +821,49 @@ td.acciones {
 
 .login-etiqueta {
   margin: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--fuente-titulo);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   color: var(--primary);
 }
 
-.login-contenido h1 {
-  margin: 0.25rem 0;
-  font-size: 2rem;
+.login-contenido h1,
+.login-bienvenido {
+  margin: 0.25rem 0 0.35rem;
+  font-family: var(--fuente-titulo);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.login-bienvenido::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 0.45rem;
+  border-radius: 999px;
+  background: var(--primary);
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  margin-top: 1rem;
+  margin-top: 1.15rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+html[data-contraste='alto'] .login-marca::before,
+html[data-contraste='alto'] .login-marca::after {
+  display: none;
+}
+
+html[data-contraste='alto'] .marca-vitrina,
+html[data-contraste='alto'] .login-form {
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .login-form label {
@@ -671,6 +907,10 @@ td.acciones {
 }
 
 @media (max-width: 820px) {
+  .login-superior {
+    padding: 0.85rem 1.15rem;
+  }
+
   .login-dividido {
     grid-template-columns: 1fr;
   }
@@ -679,15 +919,18 @@ td.acciones {
     padding: 1.5rem;
   }
 
+  .marca-vitrina {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .marca-logo {
-    width: 56px;
-    height: 56px;
-    font-size: 2rem;
-    margin-bottom: 0.25rem;
+    width: 80px;
+    height: 80px;
   }
 
   .marca-titulo {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
 
   .marca-subtitulo {
@@ -710,6 +953,47 @@ td.acciones {
   align-items: center;
   margin: 0.25rem 0;
   font-weight: 400;
+}
+
+.graficos h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+/* ===== Pestañas y planes de pago ===== */
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pestanas button {
+  padding: 0.5rem 1rem;
+}
+
+.pestanas button.activa {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.plan {
+  margin-bottom: 1rem;
+}
+
+.plan-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.plan .formulario {
+  margin-top: 1rem;
+  max-width: 460px;
 }
 
 @media (max-width: 720px) {

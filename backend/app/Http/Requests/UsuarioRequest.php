@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Rol;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -17,11 +18,12 @@ class UsuarioRequest extends FormRequest
     {
         $usuario = $this->route('usuario');
         $creando = $usuario === null;
+        $bloqueados = Rol::whereIn('nombre', ['Docente', 'Estudiante'])->pluck('id')->all();
 
         return [
             'name'     => ['required', 'string', 'min:3', 'max:100'],
             'email'    => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($usuario?->id)],
-            'rol_id'   => ['required', 'integer', Rule::exists('rol', 'id')->where('activo', true)],
+            'rol_id'   => ['required', 'integer', Rule::exists('rol', 'id')->where('activo', true), Rule::notIn($bloqueados)],
             'password' => [$creando ? 'required' : 'nullable', 'string', Password::min(8)->letters()->numbers()],
         ];
     }
@@ -39,6 +41,7 @@ class UsuarioRequest extends FormRequest
             'rol_id.required'   => 'Seleccione un rol.',
             'rol_id.integer'    => 'El rol seleccionado no es válido.',
             'rol_id.exists'     => 'El rol seleccionado no existe o está inactivo.',
+            'rol_id.not_in'     => 'Los docentes y estudiantes se registran en sus propios módulos.',
             'password.required' => 'Ingrese una contraseña.',
             'password.min'      => 'La contraseña debe tener al menos 8 caracteres.',
             'password.letters'  => 'La contraseña debe incluir al menos una letra.',

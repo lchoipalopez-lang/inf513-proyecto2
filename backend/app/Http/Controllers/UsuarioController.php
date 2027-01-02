@@ -10,9 +10,16 @@ use Illuminate\Http\Request;
 
 class UsuarioController extends Controller
 {
+    private const CON_MODULO_PROPIO = ['Docente', 'Estudiante'];
+
     public function roles(): JsonResponse
     {
-        return response()->json(Rol::where('activo', true)->orderBy('id')->get(['id', 'nombre']));
+        return response()->json(
+            Rol::where('activo', true)
+                ->whereNotIn('nombre', self::CON_MODULO_PROPIO)
+                ->orderBy('id')
+                ->get(['id', 'nombre'])
+        );
     }
 
     public function index(Request $request): JsonResponse
@@ -46,6 +53,10 @@ class UsuarioController extends Controller
 
     public function update(UsuarioRequest $request, User $usuario): JsonResponse
     {
+        if (in_array($usuario->rol?->nombre, self::CON_MODULO_PROPIO, true)) {
+            return response()->json(['message' => 'Este usuario se administra en el módulo de Docentes o de Estudiantes.'], 422);
+        }
+
         $d = $request->validated();
 
         // Evita que el administrador se quite su propio acceso por error
@@ -70,6 +81,10 @@ class UsuarioController extends Controller
 
     public function cambiarEstado(Request $request, User $usuario): JsonResponse
     {
+        if (in_array($usuario->rol?->nombre, self::CON_MODULO_PROPIO, true)) {
+            return response()->json(['message' => 'Este usuario se administra en el módulo de Docentes o de Estudiantes.'], 422);
+        }
+
         if ($usuario->id === $request->user()->id) {
             return response()->json(['message' => 'No puede desactivar su propia cuenta.'], 422);
         }

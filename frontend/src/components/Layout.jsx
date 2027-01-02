@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { useTema } from '../context/ThemeContext'
 import Pie from './Pie'
 import Buscador from './Buscador'
+import LogoClinica from './LogoClinica'
 
 const ICONOS = {
     home: '🏠',
@@ -27,7 +28,13 @@ export default function Layout() {
     return (
         <div className="app">
             <header className="cabecera">
-                <strong className="marca">🦷 Clínica Odontológica</strong>
+                <div className="marca">
+                    <LogoClinica tamanio={38} className="marca-icono" />
+                    <div className="marca-textos">
+                        <strong>Clínica Odontológica</strong>
+                        <small>UAGRM FICH CAMIRI</small>
+                    </div>
+                </div>
                 <Buscador />
                 <div className="controles">
                     <label>
